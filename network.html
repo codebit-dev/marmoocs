@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks – Complete Question Bank</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --bg: #0b0c0e;
+  --surface: #131416;
+  --card: #1a1c1f;
+  --border: #252729;
+  --gold: #d4a843;
+  --gold2: #f0c866;
+  --text: #ddd8ce;
+  --muted: #7a7670;
+  --blue: #4f9cf9;
+  --green: #5ec478;
+  --red: #e06060;
+  --purple: #a78bfa;
+  --orange: #f97316;
+  --teal: #2dd4bf;
+  --pink: #f472b6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* NAV / TOC */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,12,14,0.97);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  backdrop-filter: blur(8px);
+}
+.toc-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-right: 0.4rem;
+}
+.toc a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #2a2c30;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.toc a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* PAGE */
+.page { max-width: 900px; margin: 0 auto; padding: 0 1.2rem 5rem; }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  letter-spacing: 0.04em;
+  color: #fff;
+  line-height: 0.95;
+}
+.hero-sub {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+.hero-tags {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+}
+
+/* CHAPTER BLOCKS */
+.chapter {
+  margin-top: 3.5rem;
+  scroll-margin-top: 60px;
+}
+.chapter-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid;
+  margin-bottom: 1.8rem;
+}
+.chapter-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  opacity: 0.18;
+  flex-shrink: 0;
+}
+.chapter-info { flex: 1; }
+.chapter-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  color: #fff;
+  line-height: 1.2;
+}
+.chapter-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+}
+
+/* COLOR THEMES per chapter */
+.ch1 { border-color: var(--blue); }
+.ch1 .chapter-num { color: var(--blue); }
+.ch1 .chapter-title { color: var(--blue); }
+.ch2 { border-color: var(--green); }
+.ch2 .chapter-num { color: var(--green); }
+.ch2 .chapter-title { color: var(--green); }
+.ch3 { border-color: var(--red); }
+.ch3 .chapter-num { color: var(--red); }
+.ch3 .chapter-title { color: var(--red); }
+.ch4 { border-color: var(--orange); }
+.ch4 .chapter-num { color: var(--orange); }
+.ch4 .chapter-title { color: var(--orange); }
+.ch5 { border-color: var(--purple); }
+.ch5 .chapter-num { color: var(--purple); }
+.ch5 .chapter-title { color: var(--purple); }
+.ch6 { border-color: var(--teal); }
+.ch6 .chapter-num { color: var(--teal); }
+.ch6 .chapter-title { color: var(--teal); }
+.ch7 { border-color: var(--pink); }
+.ch7 .chapter-num { color: var(--pink); }
+.ch7 .chapter-title { color: var(--pink); }
+.ch8 { border-color: var(--gold); }
+.ch8 .chapter-num { color: var(--gold); }
+.ch8 .chapter-title { color: var(--gold); }
+
+/* QUESTION TYPE SECTIONS */
+.qtype-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+  display: inline-block;
+  margin: 1.5rem 0 0.9rem;
+}
+.qtype-vs  { background: #0d1a2e; color: #6baed6; border: 1px solid #1c3a60; }
+.qtype-s   { background: #0d1f0d; color: #74c476; border: 1px solid #1a4a1a; }
+.qtype-l   { background: #2a0f0f; color: #e07070; border: 1px solid #601c1c; }
+
+.q-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: 3px;
+  padding: 0.9rem 1.2rem;
+  transition: border-left-color 0.2s;
+}
+.q-card:hover { border-left-color: var(--gold); }
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.q-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.year {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  background: #1e2024;
+  border: 1px solid #2e3136;
+  border-radius: 2px;
+  padding: 0.08rem 0.45rem;
+  color: var(--gold);
+}
+.hot { color: #f97316; font-size: 0.75rem; }
+
+.q-text {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+.q-text strong { color: var(--gold2); }
+
+.sub { margin-top: 0.4rem; padding-left: 1rem; border-left: 2px solid #2a2c30; }
+.sub p { margin-bottom: 0.25rem; font-size: 0.93rem; }
+
+.answer-hint {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  padding: 0.4rem 0.7rem;
+  background: #13151a;
+  border-radius: 2px;
+}
+.answer-hint strong { color: var(--green); font-style: normal; }
+
+/* DIVIDER */
+.tdiv {
+  text-align: center;
+  position: relative;
+  margin: 1rem 0 0.6rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tdiv::before, .tdiv::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 35%;
+  height: 1px;
+  background: var(--border);
+}
+.tdiv::before { left: 0; }
+.tdiv::after  { right: 0; }
+
+footer {
+  margin-top: 5rem;
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+footer span { color: var(--gold); }
+
+@media (max-width: 600px) {
+  .toc { padding: 0.5rem 0.8rem; }
+  .chapter-num { font-size: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <span class="toc-label">Jump to:</span>
+  <a href="#ch1">Ch1 Overview</a>
+  <a href="#ch2">Ch2 Physical</a>
+  <a href="#ch3">Ch3 Data Link</a>
+  <a href="#ch4">Ch4 MAC</a>
+  <a href="#ch5">Ch5 Network</a>
+  <a href="#ch6">Ch6 Transport</a>
+  <a href="#ch7">Ch7 Application</a>
+  <a href="#ch8">Ch8 Modern</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">WBUT · Popular Publications · 2023</div>
+    <h1>Computer<br>Networks</h1>
+    <div class="hero-sub">Complete Chapter-wise Question Bank — All 8 Chapters</div>
+    <div class="hero-tags">
+      <span class="tag" style="background:#0d1a2e;color:#6baed6;border:1px solid #1c3a60;">Very Short / MCQ</span>
+      <span class="tag" style="background:#0d1f0d;color:#74c476;border:1px solid #1a4a1a;">Short Answer</span>
+      <span class="tag" style="background:#2a0f0f;color:#e07070;border:1px solid #601c1c;">Long Answer</span>
+      <span class="tag" style="background:#1e1a0a;color:#d4a843;border:1px solid #4a3a10;">⭐ Most Repeated</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ CHAPTER 1 ═══════════ -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-header ch1">
+      <div class="chapter-num">01</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Overview of Data Communication &amp; Networking</div>
+        <div class="chapter-meta">Signals · Encoding · OSI vs TCP/IP · Multiplexing · Topologies · Switching</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2010</span></div><div class="q-text">If a signal changes instantaneously, its frequency is ___.<div class="answer-hint"><strong>Ans:</strong> Infinite</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2010</span></div><div class="q-text">A digital signal has 8 levels. How many bits are needed per level?<div class="answer-hint"><strong>Ans:</strong> 3 bits (log₂8 = 3)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2010</span></div><div class="q-text">The value of SNR<sub>dB</sub> for a noiseless channel is ___.<div class="answer-hint"><strong>Ans:</strong> Infinite</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2010, 2012</span></div><div class="q-text">Total bandwidth required for AM modulation is ___.<div class="answer-hint"><strong>Ans:</strong> 2B</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2012</span></div><div class="q-text">An example of full duplex transmission is ___.<div class="answer-hint"><strong>Ans:</strong> Telephone channel</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2013</span></div><div class="q-text">Repeaters function in the ___ layer.<div class="answer-hint"><strong>Ans:</strong> Physical Layer</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2013</span></div><div class="q-text">Process-to-Process delivery is the function of the ___ layer.<div class="answer-hint"><strong>Ans:</strong> Transport Layer</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2014</span></div><div class="q-text">In Ethernet, when Manchester encoding is used, the bit rate is ___ the baud rate.<div class="answer-hint"><strong>Ans:</strong> Half</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q9</span><span class="year">2015</span></div><div class="q-text">Which transmission technique is highly susceptible to noise interference — ASK, FSK, PSK, or QAM?<div class="answer-hint"><strong>Ans:</strong> ASK</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q10</span><span class="year">2016</span></div><div class="q-text">Phase transition for each bit is used in ___ encoding.<div class="answer-hint"><strong>Ans:</strong> Manchester encoding</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q11</span><span class="year">2017</span></div><div class="q-text">In an optical fibre, the inner core is ___ the cladding.<div class="answer-hint"><strong>Ans:</strong> Denser than</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q12</span><span class="year">2019</span></div><div class="q-text">Which of the following is NOT a guided medium — Twisted pair, Fibre optic, Air, Coaxial cable?<div class="answer-hint"><strong>Ans:</strong> Air</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q13</span><span class="year">2019</span></div><div class="q-text">Which multiplexing technique uses signals composed of light beams?<div class="answer-hint"><strong>Ans:</strong> WDM (Wavelength Division Multiplexing)</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2006, 2012</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> What is the major disadvantage of NRZ encoding? How does RZ encoding solve it?</p><p><strong>b)</strong> Digitize human voice (0–4000 Hz). Find bit rate assuming 8 bits per sample.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2008, 2014</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> What is the purpose of multiplexing? Why is FDM for analog and TDM for digital?</p><p><strong>b)</strong> Find link capacity to multiplex 3 signals of 300 bps using 2 bps framing rate.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2008, 2012, 2013</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Sketch the waveform for bit stream <strong>10110010</strong> in Differential Manchester encoding.</p><p><strong>b)</strong> A binary signal over 8 kHz channel with SNR = 20 dB. Find the maximum achievable rate.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2011, 2013, 2016</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> What is bit rate? What is baud rate? Distinguish between them.</p><p><strong>b)</strong> An analog signal carries 4 bits per signal unit. If 1000 signal units per second, find baud rate and bit rate.</p></div><div class="answer-hint"><strong>Ans (b):</strong> Baud rate = 1000 baud, Bit rate = 4000 bps</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2008–2018</span><span class="hot">⭐⭐</span></div><div class="q-text">Explain utility of layered network architecture. Compare ISO-OSI and TCP/IP models. Write similarities and differences.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2010</span></div><div class="q-text">What is the purpose of Guard Bands in FDM? 3 signal sources each 300 MHz bandwidth, 10 MHz guard bands used. Find minimum path bandwidth.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2011</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> How does Manchester encoding differ from Differential Manchester encoding?</p><p><strong>b)</strong> Draw NRZ-I, Manchester, and Diff. Manchester for bit stream <strong>0001110101</strong>.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2012</span></div><div class="q-text">Differentiate between datagram and virtual circuit packet switching schemes.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q9</span><span class="year">2014</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Telephone line BW = 300–3300 Hz, SNR = 3162. Find the channel capacity.</p><p><strong>b)</strong> Compare virtual circuit network and datagram network.</p></div><div class="answer-hint"><strong>Ans (a):</strong> C = 3000 × log₂(1+3162) ≈ 34860 bps</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q10</span><span class="year">2015</span></div><div class="q-text">Discuss various transmission impairments — attenuation, distortion, noise.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q11</span><span class="year">2019</span></div><div class="q-text">Define baseband and broadband transmission. What is TDM switching? What is multiplexing?</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2012, 2019</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Discuss guided media (Open Wire, Twisted Pair, Coaxial, Optical Fibre) and compare them in a table.</p><p><strong>b)</strong> What is the TCP/IP reference model? Describe its four layers.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2013</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Describe QPSK, QAM, and FSK encoding techniques with suitable diagrams.</p><p><strong>b)</strong> Discuss advantages of fibre optic cable.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2008–2018</span><span class="hot">⭐⭐</span></div><div class="q-text">Explain the utility of layered network architecture. Compare and contrast OSI and TCP/IP models with a tabular difference. Include similarities.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2010, 2015, 2018</span><span class="hot">⭐</span></div><div class="q-text">Write short notes on: <strong>(a)</strong> Microwave Transmission &nbsp;<strong>(b)</strong> FDM &nbsp;<strong>(c)</strong> Twisted Pair Cables &nbsp;<strong>(d)</strong> LAN Topologies (Bus, Ring, Star, Mesh).</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2011</span></div><div class="q-text">Explain the functions of all seven layers of the OSI Reference Model with a neat diagram and protocols at each layer.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 2 ═══════════ -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-header ch2">
+      <div class="chapter-num">02</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Physical Level</div>
+        <div class="chapter-meta">Circuit / Packet / Message Switching · ARQ Protocols · Multiplexing · Virtual Circuits</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2007, 2011, 2018</span></div><div class="q-text">Total number of links to connect n devices in Mesh Topology is ___.<div class="answer-hint"><strong>Ans:</strong> n(n-1)/2</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2010, 2012</span></div><div class="q-text">Circuit switching takes place at the ___ layer.<div class="answer-hint"><strong>Ans:</strong> Physical layer</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2013</span></div><div class="q-text">For a 4-bit sliding window, the sequence number range is ___.<div class="answer-hint"><strong>Ans:</strong> 0 to 15</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2016</span></div><div class="q-text">Which layer converts bits into electromagnetic signals?<div class="answer-hint"><strong>Ans:</strong> Physical Layer</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2019</span></div><div class="q-text">In Go-Back-N ARQ, the size of the receiver window is ___.<div class="answer-hint"><strong>Ans:</strong> 1</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2008–2013, 2017</span><span class="hot">⭐⭐</span></div><div class="q-text">Differentiate between circuit switching and packet switching. (OR: Compare circuit switching with packet switching.)</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2014</span></div><div class="q-text">For following situations, state which type of network architecture is appropriate: (i) 50 users (ii) data restricted (iii) no admin required (iv) equal priority users.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2017</span></div><div class="q-text">Find NRZ-I, Manchester and Differential Manchester encoding for the binary data <strong>111001000</strong>.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2017</span></div><div class="q-text">Compare Mesh and Star Topology.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2019</span></div><div class="q-text">Explain message switching with a proper diagram.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2010, 2012</span><span class="hot">⭐</span></div><div class="q-text">Distinguish among the working principles of circuit switching, message switching and packet switching techniques.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2013</span></div><div class="q-text">What is a multiplexer? Discuss one analog multiplexing technique (FDM) in detail with diagram.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2018</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> How does Go-Back-N ARQ differ from Selective Repeat ARQ? (compare table)</p><p><strong>b)</strong> A computer uses sequence numbers 0,1,2,3,4,5,6,7,0,1,2,3,4... What is the window size?</p><p><strong>c)</strong> What does NAK frame mean in Selective Repeat ARQ? Give one example.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2018, 2019</span></div><div class="q-text">Write short note on Virtual Circuit Switching. Include advantages and disadvantages.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 3 ═══════════ -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-header ch3">
+      <div class="chapter-num">03</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Data Link Layer</div>
+        <div class="chapter-meta">Error Detection/Correction · CRC · Hamming · ARQ Protocols · HDLC · Framing · Bridges</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2008, 2017</span></div><div class="q-text">Hamming code is used for ___.<div class="answer-hint"><strong>Ans:</strong> Both error detection AND error correction</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2008, 2012</span></div><div class="q-text">For a 4-bit sliding window, the sequence number can range from ___.<div class="answer-hint"><strong>Ans:</strong> 0 to 15</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2010</span></div><div class="q-text">The Hamming distance d(000, 011) is ___.<div class="answer-hint"><strong>Ans:</strong> 2</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2011</span></div><div class="q-text">In Selective Repeat ARQ, the receiver window size is ___.<div class="answer-hint"><strong>Ans:</strong> Greater than one</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2011</span></div><div class="q-text">In HDLC, a 0 bit is inserted after ___ consecutive 1 bits in message data.<div class="answer-hint"><strong>Ans:</strong> Five (5)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2011, 2012</span></div><div class="q-text">Which channel access method is used in Ethernet network?<div class="answer-hint"><strong>Ans:</strong> CSMA/CD</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2011</span></div><div class="q-text">Pure ALOHA has a maximum efficiency of ___.<div class="answer-hint"><strong>Ans:</strong> 37% (18.4%)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2013</span></div><div class="q-text">___ is a collision-free technique.<div class="answer-hint"><strong>Ans:</strong> Token Passing</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q9</span><span class="year">2013</span></div><div class="q-text">In ___ ARQ, if a NAK is received, only the specified damaged or lost frame is retransmitted.<div class="answer-hint"><strong>Ans:</strong> Selective Repeat</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q10</span><span class="year">2015</span></div><div class="q-text">HDLC is a ___ oriented protocol.<div class="answer-hint"><strong>Ans:</strong> Bit-oriented</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q11</span><span class="year">2017</span></div><div class="q-text">Sliding window protocol is used for ___.<div class="answer-hint"><strong>Ans:</strong> Flow Control</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q12</span><span class="year">2017</span></div><div class="q-text">Which is an inter-domain routing protocol — RIP, OSPF, BGP?<div class="answer-hint"><strong>Ans:</strong> BGP</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2008, 2011, 2014, 2016</span><span class="hot">⭐⭐</span></div><div class="q-text">A 10-bit data block <strong>0111010111</strong> is sent using Hamming code. Show how the receiver corrects an error at the 6th bit position from right.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2008</span></div><div class="q-text">If a = propagation delay / transmission delay and P = probability of frame error, prove that channel utilization in Stop-and-Wait ARQ is (1-p)/(1+2a).</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2009, 2010, 2013</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> In Selective Reject ARQ, the sender and receiver window must be at most one-half of 2ᵐ. Explain.</p><p><strong>b)</strong> What do you mean by 'Piggybacking'?</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2011, 2016</span></div><div class="q-text">Suppose a system uses Stop-and-Wait protocol with propagation delay 20 ms. Frame size = 160 bits, bandwidth = 4 kbps. Calculate channel utilization / efficiency.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2011</span></div><div class="q-text">A system uses Go-Back-N protocol with window size 3. Sender wants to transmit 6 frames and every 4th frame is in error. Calculate number of extra frames to be transmitted.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2012, 2013, 2018</span></div><div class="q-text">Write the difference between bit stuffing and character stuffing. (OR: What is bit stuffing and character stuffing?)</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2012</span></div><div class="q-text">Discuss the IEEE 802.5 (Token Ring) protocol. Draw the lower two layers of the IEEE 802.5 protocol.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2013</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> A sender uses sliding window of size 15. Sender has sent packets 0 to 11 and received NAK 6. What is the window status?</p><p><strong>b)</strong> "In Selective-Repeat ARQ, sender window size > 2ᵐ⁻¹." Is it correct? Justify.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q9</span><span class="year">2015</span></div><div class="q-text">Discuss about data transparency and bit stuffing in case of HDLC.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q10</span><span class="year">2016</span></div><div class="q-text">A channel has data rate 4 kbps and propagation delay 20 ms. For what range of frame size does Stop-and-Wait give efficiency of at least 50%?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q11</span><span class="year">2018</span></div><div class="q-text">What is polling?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q12</span><span class="year">2019</span></div><div class="q-text">Compare Repeater, Router, Bridge and Gateway functionally and by OSI layer coverage.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2006, 2011, 2016, 2018</span><span class="hot">⭐⭐</span></div><div class="q-text">Apply CRC algorithm, determine the checksum and transmitted frame for frame <strong>11010111</strong> and generator polynomial <strong>x³ + x² + 1</strong>.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2010, 2018</span></div><div class="q-text">What is the minimum window size required for Selective-Repeat ARQ protocol and why?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2012</span></div><div class="q-text">Why is acknowledgement numbered in stop-and-wait protocol? Discuss a situation when unnumbered ACKs can create confusion at sender and receiver end.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2012, 2013, 2018</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Given a 10-bit sequence <strong>1010011110</strong> and divisor 1011. Find the CRC.</p><p><strong>b)</strong> What is the advantage of 2D parity over simple parity? Explain with example.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2013</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Prove that 2ʳ ≥ m+r+1, where m = data bits and r = redundancy bits required to correct the error.</p><p><strong>b)</strong> How does a single bit error differ from a burst error?</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2014</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> The address 43:7B:6C:DE:10:00 has been shown as source address in an Ethernet frame — the receiver discarded the frame. Why?</p><p><strong>b)</strong> What is a transparent bridge? How does a repeater extend LAN length?</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2015</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> What is Forward Error Correction (FEC)? Discuss in detail.</p><p><strong>b)</strong> Code <strong>11110101101</strong> was received. Using Hamming Code find the original code sent.</p><p><strong>c)</strong> In Stop-and-Wait ARQ, with diagrams discuss: (i) Lost/damaged frame (ii) Lost ACK (iii) Delayed ACK.</p></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 4 ═══════════ -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-header ch4">
+      <div class="chapter-num">04</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Medium Access Sub Layer</div>
+        <div class="chapter-meta">ALOHA · CSMA/CD · 802.3 Ethernet · 802.11 WiFi · Token Ring · HDLC · PPP</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2008, 2012</span></div><div class="q-text">Slotted ALOHA channel throughput compared to pure ALOHA is ___.<div class="answer-hint"><strong>Ans:</strong> Double (2×)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2010</span></div><div class="q-text">PPP is a ___ oriented protocol.<div class="answer-hint"><strong>Ans:</strong> Byte (character)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2015</span></div><div class="q-text">Token passing technique is applied in the ___ layer.<div class="answer-hint"><strong>Ans:</strong> Data Link Layer</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2013</span></div><div class="q-text">Which channel access method is used in IEEE 802.5 network?<div class="answer-hint"><strong>Ans:</strong> Token Ring</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2019</span></div><div class="q-text">Which could NOT be an Ethernet unicast destination address — 43-7B-6C-DE-10-00, 44-AA-C1-23-45-32, 46-56-21-1A-DE-F4?<div class="answer-hint"><strong>Ans:</strong> 43-7B-6C-DE-10-00 (LSB of first byte = 1 means multicast)</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2006, 2010</span></div><div class="q-text">Why is bit stuffing needed in HDLC frame?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2007, 2011, 2013, 2014, 2015, 2017</span><span class="hot">⭐⭐</span></div><div class="q-text">Analyze the performance of pure ALOHA. How does slotted ALOHA improve performance? Find expressions for average delay and throughput. Compare both. (Multiple year repeats)</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2009, 2014</span></div><div class="q-text">What are the basic differences between Pure ALOHA and Slotted ALOHA? Draw the flowchart of CSMA/CD protocol.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2012, 2019</span></div><div class="q-text">Describe the 802.3 (Ethernet) frame header format. Why is padding required?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2019</span></div><div class="q-text">What is the minimum frame size in Ethernet? Discuss the CSMA/CD algorithm step by step.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2009, 2011, 2013, 2014, 2015, 2017</span><span class="hot">⭐⭐</span></div><div class="q-text">Explain ALOHA and Slotted ALOHA in detail. Derive the throughput expression S = Ge⁻²ᴳ for Pure ALOHA (max 18.4%) and S = Ge⁻ᴳ for Slotted ALOHA (max 36.8%). Compare them.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2010</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Differentiate between FHSS and DSSS spread spectrum.</p><p><strong>b)</strong> Discuss the 802.11 protocol. Draw lower two layers of IEEE 802.11. What are functions of DCF and PCF?</p><p><strong>c)</strong> What is the difference between bit-oriented and byte-oriented protocols?</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2015</span></div><div class="q-text">Explain CSMA/CD protocol in detail with flowchart. What is the minimum frame length requirement and why?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2013</span></div><div class="q-text">Describe the connection establishment procedure performed by LCP in PPP with various LCP packets. Explain the state transition diagram of PPP.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 5 ═══════════ -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-header ch5">
+      <div class="chapter-num">05</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Network Layer</div>
+        <div class="chapter-meta">IP Addressing · Subnetting · Routing (RIP, OSPF, BGP) · ARP/RARP · ICMP · IPv4/IPv6 · NAT</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2011, 2012</span></div><div class="q-text">The address space of IPv4 is ___.<div class="answer-hint"><strong>Ans:</strong> 2³² addresses</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2011</span></div><div class="q-text">When a host knows its IP address but not its physical address, it uses ___.<div class="answer-hint"><strong>Ans:</strong> ARP</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2012, 2013</span></div><div class="q-text">Which class of IP address is reserved for multicast communication?<div class="answer-hint"><strong>Ans:</strong> Class D</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2014</span></div><div class="q-text">IPv6 addresses are ___ bytes long.<div class="answer-hint"><strong>Ans:</strong> 16 bytes (128 bits)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2014</span></div><div class="q-text">IPv4 datagram total length = 461 bytes, data = 433 bytes. What is the header size?<div class="answer-hint"><strong>Ans:</strong> 28 bytes</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2014</span></div><div class="q-text">IP address 180.25.21.172, subnet mask 255.255.192.0 — what is the subnet address?<div class="answer-hint"><strong>Ans:</strong> 180.25.0.0</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2014</span></div><div class="q-text">Which of the following is an interior routing protocol — RIP, OSPF, BGP?<div class="answer-hint"><strong>Ans:</strong> Both RIP and OSPF</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2015</span></div><div class="q-text">IPV6 address length is ___.<div class="answer-hint"><strong>Ans:</strong> 128 bits</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q9</span><span class="year">2015</span></div><div class="q-text">The protocol that maps a physical (MAC) address to a logical address is ___.<div class="answer-hint"><strong>Ans:</strong> RARP</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q10</span><span class="year">2015</span></div><div class="q-text">Which protocol is based on Link State Routing?<div class="answer-hint"><strong>Ans:</strong> OSPF</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q11</span><span class="year">2016, 2017</span></div><div class="q-text">Subnet mask 255.255.255.192 extends the network portion to ___ bits.<div class="answer-hint"><strong>Ans:</strong> 26 bits</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q12</span><span class="year">2018</span></div><div class="q-text">If subnet mask is 255.255.252.0, how many subnets are available?<div class="answer-hint"><strong>Ans:</strong> 18 (2⁶ - 2 usable or similar calculation)</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2010</span></div><div class="q-text">What are the different types of addresses contained in a packet flowing in the internet? Explain each with respect to usefulness.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2011</span></div><div class="q-text">Compare IPv4 and IPv6.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2011, 2013</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Find the netid and hostid of IP addresses: (i) 19.34.21.5 (ii) 220.34.8.9</p><p><strong>b)</strong> A network has subnet mask 255.255.255.224. Determine max hosts and broadcast address.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2012</span></div><div class="q-text">What is a Gateway? Differentiate between Hub and Switch.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2013</span></div><div class="q-text">What is an intranet? Differentiate between IP address and MAC address.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2014, 2018</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> What is the purpose of the "Time to Live" (TTL) field in the IP header?</p><p><strong>b)</strong> If IP header is 28 bytes long, what will be the value of HLEN field in binary?</p><p><strong>c)</strong> Write the advantages of ICMP over IPv4.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2015</span></div><div class="q-text">An ISP is granted a block 190.100.0.0/16. Distribute addresses to: Group 1 (64 customers, 256 addresses each), Group 2 (128 customers, 128 each), Group 3 (128 customers, 64 each). Design sub-blocks and give slash notation.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2015, 2017</span><span class="hot">⭐</span></div><div class="q-text">Explain Distance Vector Routing with a suitable example showing how routing tables are built.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2008, 2009, 2011, 2012</span><span class="hot">⭐⭐</span></div><div class="q-text">Explain in detail the IP packet header format. What is the role of each field? Discuss the significance of fragmentation.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2009, 2010, 2012</span><span class="hot">⭐</span></div><div class="q-text">Explain Link State Routing in detail. Compare Link State Routing and Distance Vector Routing.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2011</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Distinguish between adapting routing and fixed routing.</p><p><strong>b)</strong> Differentiate between Link State and Distance Vector routing algorithms.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2012, 2013, 2019</span><span class="hot">⭐</span></div><div class="q-text">Explain classful IP addressing (Class A, B, C, D, E) and classless addressing (CIDR). Explain subnetting with a numerical example.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2013</span></div><div class="q-text">Explain ARP and RARP protocols. How does ARP resolve an IP address to MAC address?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2014</span></div><div class="q-text">What are the advantages of IPv6 over IPv4? Explain the IPv6 header format.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2015, 2017</span></div><div class="q-text">Explain Distance Vector Routing with a suitable example. Use a network graph and show the initial and final routing tables.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q8</span><span class="year">2016, 2019</span></div><div class="q-text">Explain OSPF routing protocol in detail. How does it differ from RIP? What is the count-to-infinity problem in RIP?</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 6 ═══════════ -->
+  <section class="chapter" id="ch6">
+    <div class="chapter-header ch6">
+      <div class="chapter-num">06</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Transport Layer</div>
+        <div class="chapter-meta">TCP · UDP · Flow Control · Congestion Control · QoS · 3-Way Handshake · Leaky Bucket</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2011</span></div><div class="q-text">Flow control is the responsibility of the ___ layer(s).<div class="answer-hint"><strong>Ans:</strong> Both Data Link and Transport layers</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2014, 2016</span></div><div class="q-text">UDP is a ___ protocol.<div class="answer-hint"><strong>Ans:</strong> Connection-less</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2015</span></div><div class="q-text">Which of the following is a technique to improve Quality of Service — Traffic Shaping, Resource Reservation, Admission Control?<div class="answer-hint"><strong>Ans:</strong> All of the above</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2016</span></div><div class="q-text">Exponential increase is used in ___.<div class="answer-hint"><strong>Ans:</strong> Slow Start (TCP congestion control)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2016</span></div><div class="q-text">Port number is a ___.<div class="answer-hint"><strong>Ans:</strong> Process number (identifies application process)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2017, 2018</span></div><div class="q-text">Connection establishment in TCP involves a ___ way handshake.<div class="answer-hint"><strong>Ans:</strong> Three-way</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q7</span><span class="year">2019</span></div><div class="q-text">For a system using TCP, the sender window size is determined by the window size of ___.<div class="answer-hint"><strong>Ans:</strong> Both Receiver and Congestion window (minimum)</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2007, 2009</span></div><div class="q-text">Besides bandwidth and latency, which other parameters are needed to give a good characterization of QoS offered by a network for digitized voice traffic?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2007, 2009, 2017</span><span class="hot">⭐</span></div><div class="q-text">Describe Quality of Service (QoS). What elements fall within QoS scope?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2015</span></div><div class="q-text">Explain in detail what is Admission Control.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2009, 2014</span><span class="hot">⭐</span></div><div class="q-text">Explain Leaky Bucket algorithm for traffic shaping with diagram.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2014</span></div><div class="q-text">Host S opens a TCP connection with ISN = 14,535. Other party R opens with ISN = 21,732. Show the three TCP segments during connection establishment.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2008, 2011, 2016</span><span class="hot">⭐⭐</span></div><div class="q-text">Explain TCP connection establishment (3-way handshake) and connection termination (4-way) with timing diagrams. Also explain TCP header format and its fields.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2009, 2011, 2014</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Compare TCP and UDP in a tabular format.</p><p><strong>b)</strong> Explain TCP congestion control — Slow Start, Congestion Avoidance, and Fast Retransmit.</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2009, 2015</span></div><div class="q-text">Explain Token Bucket algorithm for traffic shaping. How does it differ from Leaky Bucket?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2017</span></div><div class="q-text">Explain TCP sliding window mechanism and flow control. What is silly window syndrome?</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 7 ═══════════ -->
+  <section class="chapter" id="ch7">
+    <div class="chapter-header ch7">
+      <div class="chapter-num">07</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Application Layer</div>
+        <div class="chapter-meta">DNS · HTTP · FTP · SMTP · POP3 · SNMP · Cryptography · Firewalls · WWW</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2010</span></div><div class="q-text">All objects managed by SNMP are given an object identifier starting with ___.<div class="answer-hint"><strong>Ans:</strong> 1.3.6.1.2.1</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2011</span></div><div class="q-text">If user A wants to send a message to user B confidentially, the plain text is encrypted with the public key of ___.<div class="answer-hint"><strong>Ans:</strong> B (the recipient)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2011</span></div><div class="q-text">Match: DNS–Name service, FTP–File transfer, NFS–File sharing, SMTP–Mail service. Which is correct?<div class="answer-hint"><strong>Ans:</strong> DNS–Name service, FTP–File transfer, NFS–File sharing, SMTP–Mail</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2015</span></div><div class="q-text">Remote login is a function performed by the ___ layer.<div class="answer-hint"><strong>Ans:</strong> Application Layer</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2015</span></div><div class="q-text">A ___ certifies the binding between a public key and its owner.<div class="answer-hint"><strong>Ans:</strong> CA (Certificate Authority)</div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q6</span><span class="year">2018</span></div><div class="q-text">The packet of information at the application layer is called ___.<div class="answer-hint"><strong>Ans:</strong> Message</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2010, 2013</span><span class="hot">⭐</span></div><div class="q-text">Explain DNS — Domain Name System. How does recursive vs iterative DNS resolution work?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2011</span></div><div class="q-text">Explain FTP (File Transfer Protocol) in detail. What are the two modes (ASCII, Binary)? What ports does FTP use?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2011</span></div><div class="q-text">What is SMTP? How does email work using SMTP, POP3, and IMAP?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2015</span><span class="hot">⭐</span></div><div class="q-text"><div class="sub"><p><strong>a)</strong> Differentiate between symmetric and asymmetric key cryptography.</p><p><strong>b)</strong> What is Key Distribution Centre (KDC)?</p></div></div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2015</span></div><div class="q-text">What is SNMP? Explain its components — Manager, Agent, MIB.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2010–2019</span><span class="hot">⭐⭐</span></div><div class="q-text">Explain DNS (Domain Name System) in detail. Include: (a) hierarchical structure of domain names (b) iterative vs recursive query resolution (c) types of DNS records (A, MX, CNAME, NS) (d) DNS caching.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2011, 2014</span><span class="hot">⭐</span></div><div class="q-text">Explain the working of HTTP. What is the difference between persistent and non-persistent HTTP? What is HTTP pipelining?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2013</span></div><div class="q-text">Explain electronic mail system — SMTP, POP3, IMAP. Draw the complete email sending/receiving architecture.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2015, 2018</span></div><div class="q-text">Explain public key cryptography (RSA). Differentiate symmetric vs asymmetric cryptography. Explain digital signatures and certificates.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2016</span></div><div class="q-text">What is a firewall? What are the types of firewalls (packet filter, stateful, application gateway)? How does NAT work in conjunction with firewalls?</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CHAPTER 8 ═══════════ -->
+  <section class="chapter" id="ch8">
+    <div class="chapter-header ch8">
+      <div class="chapter-num">08</div>
+      <div class="chapter-info">
+        <div class="chapter-title">Modern Topics</div>
+        <div class="chapter-meta">ISDN · Wi-Max · Bluetooth · Satellite · Distributed Systems · Wireless · 4G/5G</div>
+      </div>
+    </div>
+
+    <div class="qtype-header qtype-vs">Very Short / MCQ</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2007</span></div><div class="q-text">Bluetooth uses ___ to communicate between two devices.<div class="answer-hint"><strong>Ans:</strong> Radiowave (2.4 GHz ISM band)</div></div></div>
+    </div>
+
+    <div class="qtype-header qtype-s">Short Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2013</span></div><div class="q-text">Why is coaxial cable superior to twisted pair cable?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2016</span></div><div class="q-text">Write down the advantages of fibre-optic cable over twisted pair and coaxial cable.</div></div>
+    </div>
+
+    <div class="qtype-header qtype-l">Long Answer</div>
+    <div class="q-list">
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q1</span><span class="year">2006, 2007, 2010, 2011, 2012</span><span class="hot">⭐⭐</span></div><div class="q-text">Write short notes on: <strong>(a)</strong> ISDN — Integrated Services Digital Network <strong>(b)</strong> Wi-Max technology <strong>(c)</strong> Distributed Systems <strong>(d)</strong> Satellite Transmission.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q2</span><span class="year">2013, 2015</span></div><div class="q-text">Explain Bluetooth technology — architecture, piconet, scatternet, frequency hopping. Compare Bluetooth with Wi-Fi.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q3</span><span class="year">2014</span></div><div class="q-text">Explain connection establishment procedure performed by LCP with help of various LCP packets. Explain state transition diagram of PPP.</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q4</span><span class="year">2016, 2018</span></div><div class="q-text">What is WiMAX? Compare WiMAX with WiFi (802.11). What is the architecture of WiMAX network?</div></div>
+      <div class="q-card"><div class="q-meta"><span class="q-num">Q5</span><span class="year">2019</span></div><div class="q-text">Explain mobile IP — what is the problem it solves? How does home agent and foreign agent work in mobile IP communication?</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Computer Networks · <span>Complete Question Bank · All 8 Chapters</span></p>
+    <p style="margin-top:0.4rem;">MAKAUT SUGGESTION 2026· <span>⭐ = Repeatedly asked questions</span></p>
+  </footer>
+
+</div><!-- page -->
+</body>
+</html>
+
